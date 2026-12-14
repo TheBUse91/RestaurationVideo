@@ -95,14 +95,20 @@ def run_ffmpeg(
     args: list[str],
     total_duration_s: float | None = None,
     progress_cb: Callable[[float], None] | None = None,
+    cwd: str | None = None,
 ) -> CompletedRun:
     """Lance ffmpeg avec 'args' (arguments placés après le binaire) et suivi de
     progression. stderr est drainé en parallèle pour éviter tout blocage.
+
+    'cwd' fixe le dossier de travail (utile pour la stabilisation en 2 passes,
+    qui échange un fichier transforms.trf par chemin relatif).
     """
     binary = resolve_binary("ffmpeg")
+    # -progress / -nostats sont des options globales : placées avant les
+    # arguments, elles s'appliquent quel que soit l'ordre des entrées/sorties.
     cmd = [
-        binary, "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
-        *args, "-progress", "pipe:1", "-nostats",
+        binary, "-hide_banner", "-loglevel", "error", "-nostdin", "-nostats",
+        "-progress", "pipe:1", "-y", *args,
     ]
     proc = subprocess.Popen(
         cmd,
@@ -111,6 +117,7 @@ def run_ffmpeg(
         text=True,
         encoding="utf-8",
         errors="replace",
+        cwd=cwd,
     )
     assert proc.stdout is not None and proc.stderr is not None
 
