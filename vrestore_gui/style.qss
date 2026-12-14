@@ -1,0 +1,131 @@
+/* Thème clair moderne — lisible, cibles larges, pensé pour un débutant. */
+
+QWidget {
+    background: #f4f6fb;
+    color: #1f2633;
+    font-family: "Segoe UI", "Inter", Arial, sans-serif;
+    font-size: 15px;
+}
+
+QScrollArea, QScrollArea > QWidget > QWidget {
+    background: #f4f6fb;
+    border: none;
+}
+
+QLabel#titre {
+    font-size: 26px;
+    font-weight: 700;
+    color: #15233b;
+}
+
+QLabel#etapes {
+    font-size: 14px;
+    color: #6b7589;
+    letter-spacing: 1px;
+}
+
+QLabel#indice {
+    color: #8a93a6;
+    font-style: italic;
+}
+
+QLabel#erreur {
+    background: #fdecec;
+    color: #a12020;
+    border: 1px solid #f0b4b4;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+QLabel#succes {
+    background: #e8f6ec;
+    color: #1d6b38;
+    border: 1px solid #b6e0c4;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+QGroupBox {
+    background: #ffffff;
+    border: 1px solid #e1e5ee;
+    border-radius: 12px;
+    margin-top: 14px;
+    padding: 16px 16px 14px 16px;
+    font-weight: 600;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 14px;
+    padding: 0 6px;
+    color: #3457d5;
+}
+
+QPushButton {
+    background: #e9edf6;
+    border: 1px solid #cfd6e6;
+    border-radius: 10px;
+    padding: 9px 16px;
+    min-height: 20px;
+}
+
+QPushButton:hover {
+    background: #dfe5f2;
+}
+
+QPushButton:disabled {
+    color: #a7aebd;
+    background: #eef0f5;
+}
+
+QPushButton#principal {
+    background: #3457d5;
+    color: #ffffff;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px 20px;
+}
+
+QPushButton#principal:hover {
+    background: #2a46ad;
+}
+
+QComboBox {
+    background: #ffffff;
+    border: 1px solid #cfd6e6;
+    border-radius: 8px;
+    padding: 7px 10px;
+    min-height: 20px;
+}
+
+QListWidget {
+    background: #ffffff;
+    border: 1px solid #e1e5ee;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+QListWidget::item {
+    padding: 7px 6px;
+    border-radius: 6px;
+}
+
+QListWidget::item:hover {
+    background: #eef2fb;
+}
+
+QProgressBar {
+    background: #e9edf6;
+    border: none;
+    border-radius: 8px;
+    height: 18px;
+    text-align: center;
+    color: #1f2633;
+}
+
+QProgressBar::chunk {
+    background: #3457d5;
+    border-radius: 8px;
+}
