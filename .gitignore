@@ -20,6 +20,9 @@ htmlcov/
 # FFmpeg embarqué (ajouté lors de l'empaquetage, pas versionné)
 resources/ffmpeg/*.exe
 
+# FFmpeg de développement (binaires volumineux, non versionnés)
+Sources/
+
 # Modèles IA locaux (téléchargés à la demande)
 resources/models/
 
