@@ -13,6 +13,8 @@ import threading
 from dataclasses import dataclass
 from typing import Callable, IO
 
+from .paths import resource_path
+
 
 class FFmpegIntrouvableError(RuntimeError):
     """Levée quand le binaire ffmpeg/ffprobe est introuvable."""
@@ -41,9 +43,7 @@ def resolve_binary(name: str) -> str:
         if os.path.isfile(candidate):
             return candidate
 
-    bundled = os.path.normpath(
-        os.path.join(os.path.dirname(__file__), "..", "resources", "ffmpeg", filename)
-    )
+    bundled = resource_path("resources", "ffmpeg", filename)
     if os.path.isfile(bundled):
         return bundled
 
