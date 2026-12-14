@@ -1,0 +1,43 @@
+===========================================================
+  Restauration Vidéo
+  Améliore et restaure vos vidéos — fidèlement, sans rien
+  inventer dans l'image ni le son.
+===========================================================
+
+COMMENT LANCER L'APPLICATION
+----------------------------
+1. Décompressez ce dossier où vous voulez (par exemple sur le Bureau).
+2. Ouvrez le dossier « VRestore ».
+3. Double-cliquez sur « VRestore.exe ».
+
+Aucune installation n'est nécessaire : tout est inclus, y compris
+l'outil de traitement vidéo (FFmpeg). Aucune connexion à Internet
+n'est requise pour utiliser l'application.
+
+
+AU PREMIER LANCEMENT : L'AVERTISSEMENT BLEU DE WINDOWS
+------------------------------------------------------
+La première fois, Windows peut afficher une fenêtre bleue :
+« Windows a protégé votre PC ».
+
+C'est normal : cela s'affiche pour toute application récente qui
+n'a pas encore été signée par un éditeur payant. L'application est
+sûre. Pour la lancer :
+
+   1. Cliquez sur « Informations complémentaires ».
+   2. Puis cliquez sur le bouton « Exécuter quand même ».
+
+Windows ne vous reposera plus la question ensuite.
+
+
+VOS VIDÉOS NE SONT JAMAIS ÉCRASÉES
+----------------------------------
+La vidéo restaurée est toujours enregistrée dans un NOUVEAU fichier
+(par exemple « mon film (restauré).mp4 »). Votre fichier d'origine
+reste intact.
+
+
+LICENCES
+--------
+Voir le dossier « licenses » (licence de l'application, de FFmpeg et
+de Qt/PySide6).

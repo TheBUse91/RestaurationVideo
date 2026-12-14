@@ -1,0 +1,22 @@
+Qt et PySide6 — avis de licence LGPL v3
+========================================
+
+Cette application utilise PySide6 (les liaisons Python officielles de Qt)
+et les bibliothèques Qt, distribués sous licence GNU Lesser General Public
+License version 3 (LGPL v3).
+
+Conformément à la LGPL :
+- Les bibliothèques Qt sont fournies sous forme de fichiers (DLL) séparés,
+  dans le dossier de l'application ; elles peuvent être remplacées par
+  l'utilisateur par une version compatible.
+- L'application n'est pas liée statiquement à Qt.
+
+Texte de la licence LGPL v3 :
+  https://www.gnu.org/licenses/lgpl-3.0.html
+
+Code source de Qt :
+  https://download.qt.io/official_releases/qt/
+
+Code source et informations sur PySide6 :
+  https://doc.qt.io/qtforpython/
+  https://pypi.org/project/PySide6/
