@@ -168,6 +168,11 @@ class MainWindow(QMainWindow):
         self._cacher_erreur()
         self.barre.setValue(0)
         self.label_sortie.hide()
+        # Masquer d'anciens résultats : si l'analyse échoue, rien de périmé
+        # ne reste affiché (et donc rien à exporter par erreur).
+        self.panneau_analyse.hide()
+        self.panneau_ameliorations.hide()
+        self.panneau_export.hide()
         self.presenter.ouvrir(path)
 
     def _afficher_resultats(self, view: AnalyseView) -> None:

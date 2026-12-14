@@ -56,6 +56,23 @@ def test_message_d_erreur_affiche_dans_l_ui(qtbot):  # Review Focus #1,#3
     assert "lire" in w.label_erreur.text().lower()
 
 
+def test_un_chargement_en_erreur_cache_les_anciens_resultats(qtbot):
+    presenter = Presenter(moteur=FauxMoteur(diag=mk_diag()), executeur=synchrone)
+    w = MainWindow(presenter=presenter)
+    qtbot.addWidget(w)
+    w.show()
+    w.charger_fichier("bon.mp4")
+    assert w.panneau_ameliorations.isVisible()
+
+    presenter.moteur = FauxMoteur(
+        erreur=FichierVideoInvalideError("Impossible de lire cette vidéo")
+    )
+    w.charger_fichier("mauvais.txt")
+    assert not w.panneau_ameliorations.isVisible()
+    assert not w.panneau_export.isVisible()
+    assert w.label_erreur.isVisible()
+
+
 def test_export_sans_amelioration_est_autorise(qtbot):  # Review Focus #2
     moteur = FauxMoteur(diag=mk_diag(brightness=0.5))  # aucune suggestion
     w = MainWindow(presenter=Presenter(moteur=moteur, executeur=synchrone))
