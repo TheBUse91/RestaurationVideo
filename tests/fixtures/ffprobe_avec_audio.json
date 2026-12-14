@@ -1,0 +1,28 @@
+{
+  "streams": [
+    {
+      "index": 0,
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 640,
+      "height": 480,
+      "r_frame_rate": "25/1",
+      "avg_frame_rate": "25/1"
+    },
+    {
+      "index": 1,
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "channels": 2,
+      "sample_rate": "44100"
+    }
+  ],
+  "format": {
+    "filename": "exemple.mp4",
+    "nb_streams": 2,
+    "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration": "10.000000",
+    "size": "10000000",
+    "bit_rate": "8000000"
+  }
+}

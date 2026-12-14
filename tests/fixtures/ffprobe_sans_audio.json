@@ -1,0 +1,21 @@
+{
+  "streams": [
+    {
+      "index": 0,
+      "codec_name": "mpeg4",
+      "codec_type": "video",
+      "width": 320,
+      "height": 240,
+      "r_frame_rate": "30000/1001",
+      "avg_frame_rate": "30000/1001"
+    }
+  ],
+  "format": {
+    "filename": "muet.avi",
+    "nb_streams": 1,
+    "format_name": "avi",
+    "duration": "5.000000",
+    "size": "5000000",
+    "bit_rate": "8000000"
+  }
+}
