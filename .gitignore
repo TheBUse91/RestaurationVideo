@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Superpowers (atelier d'exécution — scratch)
+.superpowers/
+
+# FFmpeg embarqué (ajouté lors de l'empaquetage, pas versionné)
+resources/ffmpeg/*.exe
+
+# Modèles IA locaux (téléchargés à la demande)
+resources/models/
+
+# OS / éditeurs
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/
+*.log
