@@ -36,6 +36,10 @@ $AppDir = Join-Path $Root "dist/VRestore"
 $Exe    = Join-Path $AppDir "VRestore.exe"
 if (-not (Test-Path $Exe)) { throw "VRestore.exe introuvable après construction." }
 
+# LISEZMOI visible à la racine du dossier (à côté de l'exe), pas seulement
+# enfoui dans _internal : c'est la consigne que l'utilisateur du portable doit voir.
+Copy-Item (Join-Path $Root "LISEZMOI.txt") (Join-Path $AppDir "LISEZMOI.txt") -Force
+
 # --- 3. ZIP portable ---------------------------------------------------------
 $Zip = Join-Path $Root "dist/VRestore-portable-$Version.zip"
 if (Test-Path $Zip) { Remove-Item $Zip -Force }
