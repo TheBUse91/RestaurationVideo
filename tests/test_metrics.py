@@ -48,6 +48,25 @@ def test_parse_astats_niveaux():
     assert parse_astats("pas de stats") is None
 
 
+def test_parse_astats_sans_noise_floor_renvoie_none():
+    txt = (
+        "[Parsed_astats_0 @ 0x0] Overall\n"
+        "[Parsed_astats_0 @ 0x0] RMS level dB: -18.000000\n"
+    )
+    assert parse_astats(txt) == (-18.0, None)
+
+
+def test_measure_quality_lit_signalstats_meme_sur_stderr(monkeypatch):
+    # Selon les versions de FFmpeg, metadata=print écrit sur stderr.
+    monkeypatch.setattr(
+        "vrestore.metrics._run_analysis",
+        lambda path, has_audio: ("", SIGNALSTATS + IDET_PROGRESSIVE),
+    )
+    m = measure_quality("video.mp4", has_audio=False)
+    assert round(m.brightness_0_1, 3) == 0.3
+    assert m.is_interlaced is False
+
+
 def test_measure_quality_sans_audio_audio_none(monkeypatch):  # Review Focus #1
     monkeypatch.setattr(
         "vrestore.metrics._run_analysis",

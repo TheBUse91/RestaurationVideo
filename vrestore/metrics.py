@@ -45,13 +45,14 @@ def parse_idet(text: str) -> bool:
     return (tff + bff) > progressive
 
 
-def parse_astats(text: str) -> tuple[float, float] | None:
-    """Renvoie (RMS level dB, Noise floor dB) ou None si absent."""
+def parse_astats(text: str) -> tuple[float, float | None] | None:
+    """Renvoie (RMS level dB, Noise floor dB) ; le bruit de fond est None si
+    FFmpeg ne le fournit pas (pour ne pas signaler un souffle à tort)."""
     rms = re.search(r"RMS level dB:\s*(-?[\d.]+)", text)
     if not rms:
         return None
     noise = re.search(r"Noise floor dB:\s*(-?[\d.]+)", text)
-    noise_val = float(noise[1]) if noise else 0.0
+    noise_val = float(noise[1]) if noise else None
     return float(rms[1]), noise_val
 
 
@@ -65,7 +66,7 @@ def _run_analysis(path: str, has_audio: bool) -> tuple[str, str]:
         resolve_binary("ffmpeg"),
         "-hide_banner", "-nostdin",
         "-i", path,
-        "-vf", "signalstats,metadata=print:file=-,idet",
+        "-vf", "signalstats,metadata=print,idet",
     ]
     if has_audio:
         cmd += ["-af", "astats=metadata=0"]
@@ -79,7 +80,9 @@ def _run_analysis(path: str, has_audio: bool) -> tuple[str, str]:
 def measure_quality(path: str, has_audio: bool) -> QualityMetrics:
     """Mesure la qualité d'une vidéo. Les champs audio restent None sans piste son."""
     stdout, stderr = _run_analysis(path, has_audio)
-    brightness, noise = parse_signalstats(stdout)
+    # Selon les versions de FFmpeg, les métadonnées signalstats sortent sur
+    # stdout ou sur stderr : on lit les deux pour être robuste.
+    brightness, noise = parse_signalstats(stdout + "\n" + stderr)
     is_interlaced = parse_idet(stderr)
 
     audio_rms_db: float | None = None
