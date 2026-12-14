@@ -1,6 +1,7 @@
 """Point d'entrée de l'interface : création de l'application et de la fenêtre."""
 from __future__ import annotations
 
+import os
 import sys
 from typing import Any, Callable
 
@@ -20,7 +21,7 @@ class MoteurNoyau:
 
     def analyser(self, path: str) -> Diagnosis:
         props = analyze_properties(path)
-        metrics = measure_quality(path)
+        metrics = measure_quality(path, props.has_audio)
         return diagnose(props, metrics)
 
     def restaurer(
@@ -82,6 +83,13 @@ def creer_application(argv: list[str] | None = None) -> QApplication:
     return app
 
 
+def appliquer_style(app: QApplication) -> None:
+    """Charge la feuille de style embarquée (thème clair moderne)."""
+    chemin = os.path.join(os.path.dirname(__file__), "style.qss")
+    with open(chemin, encoding="utf-8") as fichier:
+        app.setStyleSheet(fichier.read())
+
+
 def creer_fenetre() -> QMainWindow:
     """Crée la fenêtre principale (vide à ce stade)."""
     fenetre = QMainWindow()
@@ -95,6 +103,7 @@ def main() -> int:
     from .presenter import Presenter
 
     app = creer_application()
+    appliquer_style(app)
     presenter = Presenter(moteur=MoteurNoyau(), executeur=executeur_qt)
     fenetre = MainWindow(presenter)
     fenetre.show()
