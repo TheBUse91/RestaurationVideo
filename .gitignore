@@ -20,6 +20,9 @@ htmlcov/
 # FFmpeg embarqué (ajouté lors de l'empaquetage, pas versionné)
 resources/ffmpeg/*.exe
 
+# Licence FFmpeg régénérée à la construction (depuis l'archive téléchargée)
+licenses/ffmpeg/
+
 # FFmpeg de développement (binaires volumineux, non versionnés)
 Sources/
 

@@ -10,6 +10,7 @@ from PySide6.QtWidgets import QApplication, QMainWindow
 
 from vrestore.diagnosis import Diagnosis, diagnose
 from vrestore.metrics import measure_quality
+from vrestore.paths import resource_path
 from vrestore.probe import analyze_properties
 from vrestore.restore import restore
 
@@ -84,8 +85,14 @@ def creer_application(argv: list[str] | None = None) -> QApplication:
 
 
 def appliquer_style(app: QApplication) -> None:
-    """Charge la feuille de style embarquée (thème clair moderne)."""
-    chemin = os.path.join(os.path.dirname(__file__), "style.qss")
+    """Charge la feuille de style embarquée (thème clair moderne).
+
+    Si la feuille est introuvable (erreur d'empaquetage), l'application
+    continue sans style plutôt que de planter.
+    """
+    chemin = resource_path("vrestore_gui", "style.qss")
+    if not os.path.isfile(chemin):
+        return
     with open(chemin, encoding="utf-8") as fichier:
         app.setStyleSheet(fichier.read())
 

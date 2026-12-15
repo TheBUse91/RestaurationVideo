@@ -18,6 +18,8 @@ def test_parse_progress_line_extrait_les_secondes():
 
 def test_resolve_binary_absent_leve_erreur_fr(monkeypatch):
     monkeypatch.setenv("VRESTORE_FFMPEG", r"C:\inexistant")
+    # Neutralise aussi le binaire embarqué (présent après fetch-ffmpeg) et le PATH.
+    monkeypatch.setattr("vrestore.ffmpeg.resource_path", lambda *p: r"C:\inexistant\x.exe")
     monkeypatch.setattr("shutil.which", lambda n: None)
     with pytest.raises(FFmpegIntrouvableError) as e:
         resolve_binary("ffmpeg")
