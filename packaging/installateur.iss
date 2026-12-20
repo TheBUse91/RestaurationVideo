@@ -20,8 +20,10 @@ OutputBaseFilename=RestaurationVideo-Setup-{#AppVersion}
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
-ArchitecturesAllowed=x64
-ArchitecturesInstallIn64BitMode=x64
+; x64compatible : Windows x64, et ARM64 via l'émulation x64 (recommandé par
+; Inno Setup 6.3+ ; « x64 » est déprécié).
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
 LicenseFile=..\licenses\vrestore-LICENSE.txt
 UninstallDisplayIcon={app}\{#AppExe}
 SetupIconFile=icone.ico
