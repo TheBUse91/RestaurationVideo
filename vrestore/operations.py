@@ -43,9 +43,12 @@ CATALOGUE: dict[str, Operation] = {
     "stabilisation": Operation(
         "stabilisation", "Stabiliser l'image",
         "Réduit les tremblements de caméra (recadre légèrement les bords).",
+        # Lissage renforcé (un lissage faible ne corrige presque rien) et zoom
+        # automatique (optzoom) pour supprimer les bords noirs qui, sinon,
+        # provoquent des sauts d'image. « Moyen » ajoute un léger zoom fixe.
         "video", {
-            "leger": "vidstabtransform=smoothing=10:zoom=0:crop=black",
-            "moyen": "vidstabtransform=smoothing=30:zoom=0:crop=black",
+            "leger": "vidstabtransform=smoothing=30:optzoom=1:crop=black",
+            "moyen": "vidstabtransform=smoothing=60:optzoom=1:zoom=8:crop=black",
         },
     ),
     "exposition": Operation(
