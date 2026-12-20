@@ -5,6 +5,7 @@ from vrestore.metrics import (
     measure_quality,
     parse_astats,
     parse_idet,
+    parse_motion,
     parse_signalstats,
 )
 
@@ -38,6 +39,14 @@ def test_parse_signalstats_moyennes():
     assert noise == 3.0  # (2+4)/2
 
 
+def test_parse_motion_moyenne():
+    assert parse_motion(SIGNALSTATS) == 76.5  # (51+102)/2
+
+
+def test_parse_motion_sans_donnees_renvoie_zero():
+    assert parse_motion("aucune stat") == 0.0
+
+
 def test_parse_idet_detecte_entrelacement():
     assert parse_idet(IDET_INTERLACED) is True
     assert parse_idet(IDET_PROGRESSIVE) is False
@@ -62,6 +71,7 @@ def test_measure_quality_lit_signalstats_meme_sur_stderr(monkeypatch):
         "vrestore.metrics._run_analysis",
         lambda path, has_audio: ("", SIGNALSTATS + IDET_PROGRESSIVE),
     )
+    monkeypatch.setattr("vrestore.metrics._run_motion", lambda path: "")
     m = measure_quality("video.mp4", has_audio=False)
     assert round(m.brightness_0_1, 3) == 0.3
     assert m.is_interlaced is False
@@ -72,6 +82,7 @@ def test_measure_quality_sans_audio_audio_none(monkeypatch):  # Review Focus #1
         "vrestore.metrics._run_analysis",
         lambda path, has_audio: (SIGNALSTATS, IDET_INTERLACED),
     )
+    monkeypatch.setattr("vrestore.metrics._run_motion", lambda path: "")
     m = measure_quality("muet.avi", has_audio=False)
     assert isinstance(m, QualityMetrics)
     assert 0.0 <= m.brightness_0_1 <= 1.0

@@ -14,12 +14,12 @@ def mk_props(has_audio: bool = True) -> VideoProperties:
 
 def mk_metrics(
     brightness=0.5, noise=2.0, is_interlaced=False,
-    audio_rms_db=-16.0, audio_noise_floor_db=-65.0,
+    audio_rms_db=-16.0, audio_noise_floor_db=-65.0, motion=0.0,
 ) -> QualityMetrics:
     return QualityMetrics(
         brightness_0_1=brightness, noise_estimate=noise,
         is_interlaced=is_interlaced, audio_rms_db=audio_rms_db,
-        audio_noise_floor_db=audio_noise_floor_db,
+        audio_noise_floor_db=audio_noise_floor_db, motion_estimate=motion,
     )
 
 
@@ -41,6 +41,16 @@ def test_video_bruitee_propose_debruitage():
 def test_video_entrelacee_propose_desentrelacement():
     d = diagnose(mk_props(), mk_metrics(is_interlaced=True))
     assert "desentrelacement" in _ids(d)
+
+
+def test_video_tremblante_propose_stabilisation():
+    d = diagnose(mk_props(), mk_metrics(motion=12.0))
+    assert "stabilisation" in _ids(d)
+
+
+def test_video_stable_ne_propose_pas_stabilisation():
+    d = diagnose(mk_props(), mk_metrics(motion=3.0))
+    assert "stabilisation" not in _ids(d)
 
 
 def test_son_souffle_propose_debruitage_son():
