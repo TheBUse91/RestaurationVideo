@@ -1,8 +1,9 @@
 """Traduction des mesures techniques en diagnostic clair, en français.
 
 Ne propose que des améliorations fiables à détecter automatiquement. La
-netteté et la stabilisation restent des options proposées par l'interface
-(non auto-diagnostiquées, cf. journal). L'exposition n'est suggérée
+netteté reste une option proposée par l'interface (non auto-diagnostiquée,
+cf. journal). La stabilisation est suggérée au-dessus d'un seuil de
+mouvement (proxy, cf. metrics.py). L'exposition n'est suggérée
 automatiquement que pour une image trop sombre (l'opération éclaircit).
 """
 from __future__ import annotations
@@ -17,6 +18,7 @@ SEUIL_SOMBRE = 0.25          # luminosité moyenne en dessous → éclaircir
 SEUIL_BRUIT = 8.0            # YDIF au-dessus → débruitage image
 SEUIL_SON_SOUFFLE = -50.0    # bruit de fond audio au-dessus (dB) → débruitage son
 SEUIL_SON_FAIBLE = -30.0     # niveau RMS en dessous (dB) → normaliser le volume
+SEUIL_TREMBLEMENT = 8.0      # mouvement moyen au-dessus → proposer la stabilisation
 
 
 @dataclass
@@ -63,6 +65,15 @@ def diagnose(props: VideoProperties, metrics: QualityMetrics) -> Diagnosis:
             "Image en « peigne » (entrelacée)",
             "Cette vidéo ancienne montre des lignes lors des mouvements. Le "
             "désentrelacement les corrige.",
+        ))
+
+    if metrics.motion_estimate > SEUIL_TREMBLEMENT:
+        findings.append(Finding(
+            "stabilisation",
+            "Image tremblante",
+            "La caméra bouge beaucoup (vidéo tenue à la main). La "
+            "stabilisation réduit les tremblements (elle recadre "
+            "légèrement les bords).",
         ))
 
     if props.has_audio:

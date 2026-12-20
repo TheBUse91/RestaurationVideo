@@ -1,10 +1,14 @@
 """Mesures de qualité image/son via FFmpeg (signalstats, idet, astats).
 
 Décision (voir journal) : FFmpeg ne fournit pas de scalaire fiable de
-« netteté » ni de « tremblement » en une seule passe. On mesure donc ce qui
-est fiable — luminosité (YAVG), proxy de bruit (YDIF), entrelacement (idet),
-niveaux audio (astats) — et les opérations netteté/stabilisation restent
-proposées à l'utilisateur sans détection automatique.
+« netteté » en une seule passe ; la netteté reste donc proposée à
+l'utilisateur sans détection automatique.
+
+Le « tremblement » est estimé par un proxy de mouvement global : la
+différence moyenne entre images consécutives (tblend=difference →
+signalstats YAVG). Ce proxy mêle mouvement de caméra et mouvement du sujet,
+mais au-dessus d'un seuil il révèle bien une vidéo tenue à la main, ce qui
+permet de suggérer la stabilisation (cf. diagnosis.py).
 """
 from __future__ import annotations
 
@@ -22,6 +26,7 @@ class QualityMetrics:
     is_interlaced: bool
     audio_rms_db: float | None
     audio_noise_floor_db: float | None
+    motion_estimate: float = 0.0
 
 
 def parse_signalstats(text: str) -> tuple[float, float]:
@@ -31,6 +36,16 @@ def parse_signalstats(text: str) -> tuple[float, float]:
     brightness = (sum(yavg) / len(yavg) / 255.0) if yavg else 0.0
     noise = (sum(ydif) / len(ydif)) if ydif else 0.0
     return brightness, noise
+
+
+def parse_motion(text: str) -> float:
+    """Moyenne du mouvement image à image (YAVG des différences de trames).
+
+    0 = image parfaitement fixe ; plus la valeur est élevée, plus il y a de
+    mouvement (caméra ou sujet).
+    """
+    vals = [float(m) for m in re.findall(r"signalstats\.YAVG=([\d.]+)", text)]
+    return (sum(vals) / len(vals)) if vals else 0.0
 
 
 def parse_idet(text: str) -> bool:
@@ -77,6 +92,27 @@ def _run_analysis(path: str, has_audio: bool) -> tuple[str, str]:
     return proc.stdout, proc.stderr
 
 
+def _run_motion(path: str) -> str:
+    """Passe FFmpeg dédiée au mouvement : différence entre images consécutives.
+
+    On réduit la résolution et la cadence (rapide, et robuste au bruit fin),
+    on passe en niveaux de gris, puis tblend=difference met en évidence ce qui
+    bouge d'une image à l'autre ; signalstats en donne la moyenne (YAVG).
+    """
+    cmd = [
+        resolve_binary("ffmpeg"),
+        "-hide_banner", "-nostdin",
+        "-i", path,
+        "-vf", ("fps=15,scale=128:72,format=gray,"
+                "tblend=all_mode=difference,signalstats,metadata=print"),
+        "-f", "null", "-",
+    ]
+    proc = subprocess.run(
+        cmd, capture_output=True, text=True, encoding="utf-8", errors="replace"
+    )
+    return proc.stdout + "\n" + proc.stderr
+
+
 def measure_quality(path: str, has_audio: bool) -> QualityMetrics:
     """Mesure la qualité d'une vidéo. Les champs audio restent None sans piste son."""
     stdout, stderr = _run_analysis(path, has_audio)
@@ -92,10 +128,13 @@ def measure_quality(path: str, has_audio: bool) -> QualityMetrics:
         if astats is not None:
             audio_rms_db, audio_noise_floor_db = astats
 
+    motion = parse_motion(_run_motion(path))
+
     return QualityMetrics(
         brightness_0_1=brightness,
         noise_estimate=noise,
         is_interlaced=is_interlaced,
         audio_rms_db=audio_rms_db,
         audio_noise_floor_db=audio_noise_floor_db,
+        motion_estimate=motion,
     )
