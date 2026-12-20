@@ -36,6 +36,19 @@ def test_pas_de_minterpolate_dans_le_catalogue():  # anti-objectif : aucune inve
     )
 
 
+def test_stabilisation_renforcee_et_sans_bords_noirs():
+    # Diagnostic terrain : le lissage « Léger » d'origine (10) était trop faible
+    # et crop=black seul laissait des sauts (bords noirs). Préréglages renforcés
+    # + zoom automatique pour supprimer les bords.
+    frag = CATALOGUE["stabilisation"].fragments
+    leger = int(re.search(r"smoothing=(\d+)", frag["leger"])[1])
+    moyen = int(re.search(r"smoothing=(\d+)", frag["moyen"])[1])
+    assert leger >= 30
+    assert moyen >= 60
+    assert moyen > leger
+    assert "optzoom=1" in frag["leger"] and "optzoom=1" in frag["moyen"]
+
+
 def test_needs_two_pass_vrai_si_stabilisation():
     assert needs_two_pass([("stabilisation", "leger")]) is True
     assert needs_two_pass([("nettete", "leger")]) is False
